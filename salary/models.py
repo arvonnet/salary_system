@@ -1,11 +1,11 @@
 from django.db import models
-from django.core.validators import MinValueValidator
+from django.core.validators import MinValueValidator, MaxValueValidator
 import calendar
 
 class SalaryMonth(models.Model):
     """Model to store salary month and year information"""
     salary_year = models.IntegerField(validators=[MinValueValidator(2000)])
-    salary_month = models.IntegerField(validators=[MinValueValidator(1), MinValueValidator(12)])
+    salary_month = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(12)])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
