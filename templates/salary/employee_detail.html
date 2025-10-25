@@ -1,0 +1,122 @@
+{% extends 'salary/base.html' %}
+
+{% block title %}{{ employee.employee_name }} - Employee Detail{% endblock %}
+
+{% block page_title %}Employee Detail{% endblock %}
+
+{% block page_actions %}
+<div class="btn-toolbar mb-2 mb-md-0">
+    <div class="btn-group me-2">
+        <a href="{% url 'employee_edit' employee.pk %}" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Edit Employee
+        </a>
+        <a href="{% url 'employee_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Employee Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Employee ID:</strong> {{ employee.employee_id }}</p>
+                        <p><strong>Name:</strong> {{ employee.employee_name }}</p>
+                        <p><strong>Designation:</strong> {{ employee.designation }}</p>
+                        <p><strong>Gender:</strong> {{ employee.get_gender_display }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Bank Name:</strong> {{ employee.bank_name }}</p>
+                        <p><strong>UAN:</strong> {{ employee.uan }}</p>
+                        <p><strong>Created:</strong> {{ employee.created_at|date:"M d, Y" }}</p>
+                        <p><strong>Updated:</strong> {{ employee.updated_at|date:"M d, Y" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'salary_input_create' %}?employee={{ employee.pk }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-plus"></i> Add Salary Input
+                    </a>
+                    <a href="{% url 'salary_output_list' %}?employee={{ employee.pk }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-file-invoice-dollar"></i> View Salary History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Recent Salary Records</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Monthly Salary</th>
+                                <th>Net Salary</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for salary_input in employee.salary_inputs.all|slice:":5" %}
+                            <tr>
+                                <td>{{ salary_input.salary_month }}</td>
+                                <td>₹{{ salary_input.monthly_salary|floatformat:2 }}</td>
+                                <td>
+                                    {% if salary_input.salary_outputs.exists %}
+                                        ₹{{ salary_input.salary_outputs.first.net_salary|floatformat:2 }}
+                                    {% else %}
+                                        <span class="text-muted">Not calculated</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if salary_input.salary_outputs.exists %}
+                                        <span class="badge bg-success">Calculated</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if salary_input.salary_outputs.exists %}
+                                        <a href="{% url 'salary_output_detail' salary_input.salary_outputs.first.pk %}" class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center">No salary records found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

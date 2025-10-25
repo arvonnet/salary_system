@@ -1,0 +1,72 @@
+{% extends 'salary/base.html' %}
+
+{% block title %}Salary Months - Salary Management System{% endblock %}
+
+{% block page_title %}Salary Months{% endblock %}
+
+{% block page_actions %}
+<div class="btn-toolbar mb-2 mb-md-0">
+    <div class="btn-group me-2">
+        <a href="{% url 'salary_month_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Salary Month
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Salary Months</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Year</th>
+                        <th>Days</th>
+                        <th>Employees</th>
+                        <th>Total Payroll</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for month in salary_months %}
+                    <tr>
+                        <td>{{ month.get_salary_month_display }}</td>
+                        <td>{{ month.salary_year }}</td>
+                        <td>{{ month.month_days }}</td>
+                        <td>{{ month.salary_inputs.count }}</td>
+                        <td>
+                            {% with total=month.salary_outputs.all|length %}
+                                {% if total > 0 %}
+                                    ₹{{ month.salary_outputs.all|length }}
+                                {% else %}
+                                    <span class="text-muted">Not calculated</span>
+                                {% endif %}
+                            {% endwith %}
+                        </td>
+                        <td>{{ month.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <a href="{% url 'calculate_salaries' month.pk %}" class="btn btn-sm btn-success">
+                                <i class="fas fa-calculator"></i> Calculate
+                            </a>
+                            <a href="{% url 'export_salary_data' month.pk %}" class="btn btn-sm btn-info">
+                                <i class="fas fa-download"></i> Export
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">No salary months found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

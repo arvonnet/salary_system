@@ -1,0 +1,43 @@
+{% extends 'salary/base.html' %}
+
+{% block title %}Delete Employee{% endblock %}
+
+{% block page_title %}Delete Employee{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-danger">Confirm Delete</h6>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the following employee?</p>
+                
+                <div class="alert alert-warning">
+                    <h5>{{ object.employee_name }}</h5>
+                    <p><strong>Employee ID:</strong> {{ object.employee_id }}</p>
+                    <p><strong>Designation:</strong> {{ object.designation }}</p>
+                    <p><strong>Bank:</strong> {{ object.bank_name }}</p>
+                </div>
+                
+                <div class="alert alert-danger">
+                    <strong>Warning:</strong> This action cannot be undone. All salary records associated with this employee will also be deleted.
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'employee_detail' object.pk %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Yes, Delete Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends 'salary/base.html' %}
+
+{% block title %}Dashboard - Salary Management System{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-stat border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Total Employees</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_employees }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-stat border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Total Payroll</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">₹{{ total_payroll|floatformat:2 }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-rupee-sign fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-stat border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Employees Paid</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ employees_paid }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-stat border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Salary Months</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_salary_months }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Latest Salary Month</h6>
+            </div>
+            <div class="card-body">
+                {% if latest_month %}
+                    <h4>{{ latest_month }}</h4>
+                    <p class="text-muted">This is the most recent salary month in the system.</p>
+                    <a href="{% url 'calculate_salaries' latest_month.id %}" class="btn btn-primary">
+                        <i class="fas fa-calculator"></i> Calculate Salaries
+                    </a>
+                {% else %}
+                    <p class="text-muted">No salary months found. Please add a salary month first.</p>
+                    <a href="{% url 'salary_month_create' %}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Salary Month
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'employee_create' %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user-plus"></i> Add Employee
+                    </a>
+                    <a href="{% url 'salary_input_create' %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-edit"></i> Add Salary Input
+                    </a>
+                    <a href="{% url 'salary_month_create' %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-calendar-plus"></i> Add Salary Month
+                    </a>
+                    <a href="{% url 'bulk_calculate_salaries' %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-calculator"></i> Bulk Calculate
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

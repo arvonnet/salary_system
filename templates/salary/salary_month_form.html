@@ -1,0 +1,57 @@
+{% extends 'salary/base.html' %}
+
+{% block title %}Add Salary Month{% endblock %}
+
+{% block page_title %}Add Salary Month{% endblock %}
+
+{% block page_actions %}
+<div class="btn-toolbar mb-2 mb-md-0">
+    <div class="btn-group me-2">
+        <a href="{% url 'salary_month_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Add Salary Month</h6>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.salary_year.id_for_label }}" class="form-label">Salary Year *</label>
+                        {{ form.salary_year }}
+                        {% if form.salary_year.errors %}
+                            <div class="text-danger">{{ form.salary_year.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.salary_month.id_for_label }}" class="form-label">Salary Month *</label>
+                        {{ form.salary_month }}
+                        {% if form.salary_month.errors %}
+                            <div class="text-danger">{{ form.salary_month.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Salary Month
+                        </button>
+                        <a href="{% url 'salary_month_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

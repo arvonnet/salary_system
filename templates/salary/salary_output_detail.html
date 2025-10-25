@@ -1,0 +1,115 @@
+{% extends 'salary/base.html' %}
+
+{% block title %}Salary Output Detail - {{ salary_output.employee.employee_name }}{% endblock %}
+
+{% block page_title %}Salary Output Detail{% endblock %}
+
+{% block page_actions %}
+<div class="btn-toolbar mb-2 mb-md-0">
+    <div class="btn-group me-2">
+        <a href="{% url 'salary_slip_pdf' salary_output.pk %}" class="btn btn-primary">
+            <i class="fas fa-file-pdf"></i> Generate PDF
+        </a>
+        <a href="{% url 'salary_output_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Salary Details - {{ salary_output.employee.employee_name }}</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Employee Information</h6>
+                        <p><strong>Name:</strong> {{ salary_output.employee.employee_name }}</p>
+                        <p><strong>ID:</strong> {{ salary_output.employee.employee_id }}</p>
+                        <p><strong>Designation:</strong> {{ salary_output.employee.designation }}</p>
+                        <p><strong>Bank:</strong> {{ salary_output.employee.bank_name }}</p>
+                        <p><strong>UAN:</strong> {{ salary_output.employee.uan }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Salary Month</h6>
+                        <p><strong>Month:</strong> {{ salary_output.salary_month }}</p>
+                        <p><strong>CTC:</strong> ₹{{ salary_output.ctc|floatformat:2 }}</p>
+                        <p><strong>Leaves:</strong> {{ salary_output.leaves_deduction|floatformat:0 }} days</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-success">Earnings</h6>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Basic Salary:</strong> ₹{{ salary_output.basic_salary|floatformat:2 }}</p>
+                        <p><strong>House Rent Allowance:</strong> ₹{{ salary_output.house_rent_allowance|floatformat:2 }}</p>
+                        <p><strong>Mobile & Broadband:</strong> ₹{{ salary_output.mobile_broadband_allowance|floatformat:2 }}</p>
+                        <p><strong>Books & Periodicals:</strong> ₹{{ salary_output.books_periodicals|floatformat:2 }}</p>
+                        <p><strong>Conveyance Allowance:</strong> ₹{{ salary_output.conveyance_allowance|floatformat:2 }}</p>
+                        <p><strong>Washing Allowance:</strong> ₹{{ salary_output.washing_allowance|floatformat:2 }}</p>
+                        <p><strong>Extra:</strong> ₹{{ salary_output.employee.salary_inputs.first.extra|default:0|floatformat:2 }}</p>
+                        <hr>
+                        <p><strong>Total Earnings:</strong> ₹{{ salary_output.total_earnings|floatformat:2 }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-danger">Deductions</h6>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Employee PF:</strong> ₹{{ salary_output.employee_provident_fund|floatformat:2 }}</p>
+                        <p><strong>ESIC:</strong> ₹{{ salary_output.esic|floatformat:2 }}</p>
+                        <p><strong>Leaves Deduction:</strong> ₹{{ salary_output.leaves_deduction|floatformat:2 }}</p>
+                        <p><strong>TDS:</strong> ₹{{ salary_output.employee.salary_inputs.first.tds|default:0|floatformat:2 }}</p>
+                        <p><strong>Professional Tax:</strong> ₹{{ salary_output.professional_tax|floatformat:2 }}</p>
+                        <p><strong>Other Deduction:</strong> ₹{{ salary_output.employee.salary_inputs.first.other_deduction|default:0|floatformat:2 }}</p>
+                        <hr>
+                        <p><strong>Total Deductions:</strong> ₹{{ salary_output.total_deductions|floatformat:2 }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Net Salary</h6>
+            </div>
+            <div class="card-body text-center">
+                <h2 class="text-success">₹{{ salary_output.net_salary|floatformat:2 }}</h2>
+                <p class="text-muted">Take Home Salary</p>
+            </div>
+        </div>
+        
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'salary_slip_pdf' salary_output.pk %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-file-pdf"></i> Generate Salary Slip PDF
+                    </a>
+                    <a href="{% url 'employee_detail' salary_output.employee.pk %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user"></i> View Employee Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
